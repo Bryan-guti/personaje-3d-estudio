@@ -1,0 +1,223 @@
+:root {
+  --ink: #3a3d43;
+  --ink-soft: #8d9097;
+  --paper: #e9eaec;
+  --line: rgba(40, 43, 49, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- Text ---------- */
+.hud {
+  position: fixed;
+  top: clamp(24px, 5vh, 56px);
+  left: clamp(24px, 5vw, 72px);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: rise 1.1s 0.15s cubic-bezier(0.22, 0.8, 0.24, 1) forwards;
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  font-size: 10px;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.hud h1 {
+  margin: 0;
+  font-size: clamp(30px, 4.6vw, 56px);
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+}
+
+.hud h1 span {
+  font-weight: 200;
+  color: #6f737b;
+}
+
+.hint {
+  margin: 18px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+
+.hint-touch { display: none; }
+
+@media (hover: none), (pointer: coarse) {
+  .hint-desktop { display: none; }
+  .hint-touch { display: block; }
+}
+
+/* ---------- Animation chips ---------- */
+.controls {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(20px, 4.2vh, 44px);
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  padding: 6px;
+  z-index: 3;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 18px 40px -22px rgba(49, 53, 60, 0.55), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  opacity: 0;
+  animation: rise 1.1s 0.4s cubic-bezier(0.22, 0.8, 0.24, 1) forwards;
+}
+
+.chip {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #6b6f77;
+  font: inherit;
+  font-size: 12.5px;
+  letter-spacing: 0.01em;
+  padding: 11px 17px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.28s ease, color 0.28s ease, transform 0.28s ease;
+}
+
+.chip i {
+  font-style: normal;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  opacity: 0.5;
+  margin-right: 7px;
+  font-variant-numeric: tabular-nums;
+}
+
+.chip:hover { background: rgba(40, 43, 49, 0.055); }
+
+.chip:active { transform: scale(0.97); }
+
+.chip:focus-visible {
+  outline: 2px solid #7f848d;
+  outline-offset: 2px;
+}
+
+.chip.is-active {
+  background: #2f3238;
+  color: #fff;
+}
+
+.chip.is-active i { opacity: 0.6; }
+
+/* ---------- Soft edges ---------- */
+.vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(ellipse 78% 72% at 50% 44%, rgba(0, 0, 0, 0) 42%, rgba(158, 161, 168, 0.32) 100%);
+}
+
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* .controls uses translateX, so keep it centred when the animation ends */
+.controls { animation-name: riseControls; }
+@keyframes riseControls {
+  from { opacity: 0; transform: translate(-50%, 12px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ---------- Portrait phones: big, comfortable touch targets ---------- */
+@media (max-width: 760px) and (orientation: portrait) {
+  .hud { top: max(20px, env(safe-area-inset-top)); left: 22px; right: 22px; }
+  .eyebrow { margin-bottom: 10px; font-size: 9px; }
+  .hud h1 { font-size: clamp(26px, 7.6vw, 36px); }
+  .hint { margin-top: 11px; font-size: 10.5px; }
+
+  .controls {
+    left: 12px;
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 24px;
+    animation-name: rise;
+  }
+
+  .chip {
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 12px;
+    font-size: 14px;
+    border-radius: 18px;
+    background: rgba(40, 43, 49, 0.05);
+    color: #4d5158;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .chip i { display: inline; margin: 0; font-size: 9px; opacity: 0.45; }
+  .chip:hover { background: rgba(40, 43, 49, 0.05); }
+  .chip.is-active { background: #2f3238; color: #fff; }
+  .chip.is-active i { opacity: 0.6; }
+}
+
+/* ---------- Landscape phones: compact single row ---------- */
+@media (max-height: 540px) and (orientation: landscape) {
+  .hud { top: 16px; left: max(18px, env(safe-area-inset-left)); }
+  .eyebrow { margin-bottom: 8px; }
+  .hud h1 { font-size: clamp(20px, 3.4vw, 26px); }
+  .hint { display: none; }
+
+  .controls {
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+    padding: 5px;
+    gap: 2px;
+  }
+
+  .chip {
+    min-height: 46px;
+    padding: 0 18px;
+    font-size: 12.5px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .chip i { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hud, .controls { animation-duration: 0.01ms; }
+}
