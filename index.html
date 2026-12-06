@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Personaje 3D · estudio</title>
+<meta name="description" content="Un pequeño personaje blanco modelado en 3D, con animaciones interactivas." />
+<link rel="stylesheet" href="./styles.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+  <canvas id="scene"></canvas>
+
+  <header class="hud">
+    <p class="eyebrow">Estudio · 001</p>
+    <h1>Hola, soy<br /><span>un personaje</span></h1>
+    <p class="hint hint-desktop">Arrastra para girar · rueda para acercarte</p>
+    <p class="hint hint-touch">Arrastra para girar · pellizca para acercarte</p>
+  </header>
+
+  <nav class="controls" aria-label="Animaciones del personaje">
+    <button class="chip is-active" data-anim="idle"><i>01</i>En reposo</button>
+    <button class="chip" data-anim="wave"><i>02</i>Saludar</button>
+    <button class="chip" data-anim="dance"><i>03</i>Bailar</button>
+    <button class="chip" data-anim="walk"><i>04</i>Caminar</button>
+  </nav>
+
+  <div class="vignette" aria-hidden="true"></div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
